@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>💎 ZAFIRO AI</h1>
+    <h2>Plataforma Híbrida Predictiva</h2>
+
+    <form method="POST">
+
+        <label>Últimos 10 números ganadores</label>
+        <input type="text" name="numeros" placeholder="4,28,16,8,21,32">
+
+        <label>Último número ganador</label>
+        <input type="number" name="ultimo_numero">
+
+        <label>Números calientes</label>
+        <input type="text" name="calientes" placeholder="16,21,28">
+
+        <label>Números fríos</label>
+        <input type="text" name="frios" placeholder="3,10,34">
+
+        <button type="submit">ANALIZAR PATRONES</button>
+
+    </form>
+
+    {% if resultado %}
+    <div class="dashboard">
+
+        <h2>🎯 Top Predicciones IA</h2>
+
+        <table>
+            <tr>
+                <th>Número</th>
+                <th>Probabilidad</th>
+            </tr>
+
+            {% for numero, probabilidad in resultado %}
+            <tr>
+                <td>{{ numero }}</td>
+                <td>{{ probabilidad }}%</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
